@@ -1,0 +1,9 @@
+@if (tasks().length > 0) {
+  <ul>
+    @for (task of tasks(); track task.id) {
+      <li [style.color]="task.title | color">{{ task.title | uppercase }}</li>
+    }
+  </ul>
+} @else {
+  <p>Aucune tâche.</p>
+}
