@@ -1,0 +1,14 @@
+<h2>Courses</h2>
+<input #articleInput type="text" aria-label="Nouvel article" (keyup.enter)="ajouter(articleInput)" />
+<button type="button" (click)="ajouter(articleInput)">Ajouter</button>
+<button type="button" (click)="vider()">Vider (set)</button>
+
+@if (articles().length > 0) {
+  <ul>
+    @for (article of articles(); track article.id) {
+      <li>{{ article.name }} ({{ article.available ? 'disponible' : 'indisponible' }})</li>
+    }
+  </ul>
+} @else {
+  <p>Aucun article.</p>
+}

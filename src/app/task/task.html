@@ -1,9 +1,18 @@
-@if (tasks().length > 0) {
+<h2>{{ title }}</h2>
+<p>{{ count() }} tâche(s)</p>
+<button type="button" (click)="rename()">Rename</button>
+<button type="button" [disabled]="!canDelete" (click)="delete()">Delete</button>
+<button type="button" (click)="addTask()">Add Task</button>
+<button type="button" (click)="deleteAllTask()">Delete All Tasks</button>
+
+@if (list.length > 0) {
   <ul>
-    @for (task of tasks(); track task.id) {
-      <li [style.color]="task.title | color">{{ task.title | uppercase }}</li>
+    @for (item of list; track item.id) {
+      <li [style.color]="item.title | color">
+        {{ item.id }} | {{ item.title | uppercase }} | {{ item.date | date }}
+      </li>
     }
   </ul>
 } @else {
-  <p>Aucune tâche.</p>
+  <p>empty task for now</p>
 }
