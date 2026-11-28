@@ -1,5 +1,11 @@
 <h2>Catalogue</h2>
-<p>Panier : {{ panier().length }} produit(s)</p>
-@for (p of produits(); track p.id) {
-  <app-produit-card [produit]="p" (ajoute)="ajouter($event)" />
-}
+<div class="resume">
+  <span>Panier : {{ panier.nombre() }} produit(s)</span>
+  <span>Total : {{ panier.total() }} Dh</span>
+  <button type="button" (click)="panier.vider()">Vider le panier</button>
+</div>
+<div class="grille">
+  @for (p of produits(); track p.id) {
+    <app-produit-card [produit]="p" />
+  }
+</div>

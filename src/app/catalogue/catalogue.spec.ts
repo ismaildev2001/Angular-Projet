@@ -20,10 +20,18 @@ describe('Catalogue', () => {
     expect(component).toBeTruthy();
   });
 
-  it('counts the products added to the cart', async () => {
+  it('updates the count and total, then empties the cart', async () => {
     const el = fixture.nativeElement as HTMLElement;
-    el.querySelector('button')!.click();
+    const addButtons = el.querySelectorAll<HTMLButtonElement>('.carte button');
+    addButtons[0].click();
+    addButtons[1].click();
     await fixture.whenStable();
-    expect(el.textContent).toContain('Panier : 1 produit(s)');
+    expect(el.textContent).toContain('Panier : 2 produit(s)');
+    expect(el.textContent).toContain('Total : 338 Dh');
+
+    el.querySelector<HTMLButtonElement>('.resume button')!.click();
+    await fixture.whenStable();
+    expect(el.textContent).toContain('Panier : 0 produit(s)');
+    expect(el.textContent).toContain('Total : 0 Dh');
   });
 });

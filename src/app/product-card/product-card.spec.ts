@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { PanierService } from '../services/panier';
 import { ProductCard } from './product-card';
 
 describe('ProductCard', () => {
@@ -9,6 +10,7 @@ describe('ProductCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProductCard],
+      providers: [PanierService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductCard);

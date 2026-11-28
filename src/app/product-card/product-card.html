@@ -1,3 +1,5 @@
-<h3>{{ produit().nom }}</h3>
-<p>{{ produit().prix }} Dh</p>
-<button type="button" (click)="ajoute.emit(produit())">Ajouter au panier</button>
+<article class="carte">
+  <h3>{{ produit().nom }}</h3>
+  <p class="prix">{{ produit().prix }} Dh</p>
+  <button type="button" (click)="ajouterAuPanier()">Ajouter au panier</button>
+</article>

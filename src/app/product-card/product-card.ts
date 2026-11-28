@@ -1,4 +1,5 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { PanierService } from '../services/panier';
 
 export interface Produit {
   id: number;
@@ -13,6 +14,11 @@ export interface Produit {
   styleUrl: './product-card.css',
 })
 export class ProductCard {
+  private panier = inject(PanierService);
+
   readonly produit = input.required<Produit>();
-  readonly ajoute = output<Produit>();
+
+  protected ajouterAuPanier(): void {
+    this.panier.ajouter(this.produit());
+  }
 }

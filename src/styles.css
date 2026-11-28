@@ -1,1 +1,111 @@
-/* You can add global styles to this file, and also import other style files */
+/* Thème sombre global */
+:root {
+  color-scheme: dark;
+  --fond: #121418;
+  --surface: #1c2027;
+  --bordure: #2e3440;
+  --texte: #e6e8eb;
+  --accent: #6ea8fe;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+nav a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--surface);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--bordure);
+}
+
+button,
+input {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  margin-bottom: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.carte h3 {
+  margin-top: 0;
+}
+
+.carte button {
+  background: var(--fond);
+}
+
+.prix {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
